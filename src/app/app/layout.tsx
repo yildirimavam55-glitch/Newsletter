@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SITE } from "@/lib/site";
 
 const nav = [
   { href: "/app", label: "Übersicht" },
@@ -10,7 +11,7 @@ export default function AppLayout({ children }: LayoutProps<"/app">) {
     <div className="flex flex-1 flex-col">
       <header className="border-b border-zinc-200 dark:border-zinc-800">
         <nav className="mx-auto flex max-w-5xl items-center gap-6 px-6 py-3 text-sm">
-          <span className="font-semibold">Newsletter</span>
+          <Link href="/" className="font-display font-bold">{SITE.name}</Link>
           {nav.map((n) => (
             <Link key={n.href} href={n.href} className="text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white">
               {n.label}
