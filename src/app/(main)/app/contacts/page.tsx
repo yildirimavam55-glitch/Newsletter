@@ -44,7 +44,8 @@ async function Contacts({ searchParams }: { searchParams: PageProps<"/app/contac
           <p className="text-sm text-zinc-500">{count ?? 0} insgesamt</p>
         </div>
         <div className="flex items-center gap-3">
-        <a href="/app/contacts/export" className="rounded-lg border border-zinc-300 px-3 py-1.5 text-sm hover:bg-zinc-100 dark:border-zinc-700 dark:hover:bg-zinc-900">
+        {/* Download-Route: bewusst <a> statt <Link>, damit kein Prefetch einen Export auslöst */}
+        <a href="/app/contacts/export" download className="rounded-lg border border-zinc-300 px-3 py-1.5 text-sm hover:bg-zinc-100 dark:border-zinc-700 dark:hover:bg-zinc-900">
           CSV exportieren
         </a>
         <form className="flex gap-2">

@@ -1,17 +1,17 @@
 "use client";
 
 import { useEffect, useState, useSyncExternalStore } from "react";
+import type { Dict } from "@/i18n";
 
 /** Kurzfilm aus schnell wechselnden Bildern: Webseite → KI → Plan → Newsletter → sicher versendet.
  *  Kein Video-Download, kein Drittanbieter: alles reines HTML/CSS. Pausierbar, respektiert reduzierte Bewegung. */
 
 const DURATION = 2200;
 
-type Frame = { caption: string; render: () => React.ReactNode };
+type Frame = { render: (t: Dict["film"]) => React.ReactNode };
 
 const FRAMES: Frame[] = [
   {
-    caption: "Du gibst deine Webseite an.",
     render: () => (
       <div className="w-full max-w-sm rounded-lg bg-white text-ink shadow-2xl">
         <div className="flex items-center gap-1.5 border-b border-line px-3 py-2">
@@ -36,10 +36,9 @@ const FRAMES: Frame[] = [
     ),
   },
   {
-    caption: "Die KI versteht Angebot, Tonfall und Farben.",
-    render: () => (
+    render: (t) => (
       <div className="flex max-w-sm flex-wrap justify-center gap-2">
-        {["Café & Frühstück", "Herzlich, per Du", "Familienbetrieb", "Saisonale Kuchen", "Farben: Grün, Creme", "Hannover-List"].map((t, i) => (
+        {t.chips.map((t, i) => (
           <span
             key={t}
             className="film-pop rounded-full border border-white/25 bg-white/10 px-3 py-1.5 text-sm text-white"
@@ -52,7 +51,6 @@ const FRAMES: Frame[] = [
     ),
   },
   {
-    caption: "Jeden Monat liegen fertige Vorschläge im Plan.",
     render: () => (
       <div className="grid w-full max-w-sm grid-cols-7 gap-1">
         {Array.from({ length: 28 }, (_, i) => {
@@ -71,31 +69,29 @@ const FRAMES: Frame[] = [
     ),
   },
   {
-    caption: "Ein Klick: Der Entwurf steht im Baukasten.",
-    render: () => (
+    render: (t) => (
       <div className="w-full max-w-xs overflow-hidden rounded-lg bg-white text-ink shadow-2xl">
         <div className="h-16 bg-[#2f5d50]" />
         <div className="space-y-2 p-4">
-          <p className="font-display text-lg font-bold leading-tight">Adventsfrühstück: Jetzt Tisch sichern</p>
+          <p className="font-serif text-lg font-semibold leading-tight">{t.draftTitle}</p>
           <div className="h-2 w-full rounded bg-line" />
           <div className="h-2 w-5/6 rounded bg-line" />
-          <div className="mt-3 inline-block rounded bg-[#2f5d50] px-3 py-1.5 text-xs font-medium text-white">Tisch reservieren</div>
+          <div className="mt-3 inline-block rounded bg-[#2f5d50] px-3 py-1.5 text-xs font-medium text-white">{t.draftButton}</div>
         </div>
       </div>
     ),
   },
   {
-    caption: "Du gibst frei. Wir versenden sicher aus Frankfurt.",
-    render: () => (
+    render: (t) => (
       <div className="flex flex-col items-center gap-4 text-white">
         <svg viewBox="0 0 64 72" className="film-pop h-24 w-24" aria-hidden="true">
           <path d="M32 2 6 12v20c0 17 11 31 26 38 15-7 26-21 26-38V12L32 2z" fill="none" stroke="currentColor" strokeWidth="3" />
           <path d="m20 36 8 8 16-17" fill="none" stroke="var(--color-gold)" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
         <div className="flex flex-wrap justify-center gap-2 text-sm">
-          <span className="rounded-full bg-white/10 px-3 py-1">Double-Opt-in</span>
-          <span className="rounded-full bg-white/10 px-3 py-1">Server in Frankfurt</span>
-          <span className="rounded-full bg-white/10 px-3 py-1">AVV inklusive</span>
+          {t.safe.map((x) => (
+            <span key={x} className="rounded-full bg-white/10 px-3 py-1">{x}</span>
+          ))}
         </div>
       </div>
     ),
@@ -112,7 +108,7 @@ function getReducedMotion() {
   return window.matchMedia(MOTION_QUERY).matches;
 }
 
-export function ExplainerFilm() {
+export function ExplainerFilm({ t }: { t: Dict["film"] }) {
   const [index, setIndex] = useState(0);
   const reducedMotion = useSyncExternalStore(subscribeReducedMotion, getReducedMotion, () => false);
   const [choice, setChoice] = useState<boolean | null>(null); // null = Systemvorgabe
@@ -150,7 +146,7 @@ export function ExplainerFilm() {
         aria-live="polite"
       >
         <div key={index} className="film-frame flex w-full justify-center">
-          {frame.render()}
+          {frame.render(t)}
         </div>
         <span className="absolute bottom-3 right-4 text-xs text-white/50">
           {index + 1} / {FRAMES.length}
@@ -158,12 +154,12 @@ export function ExplainerFilm() {
       </div>
 
       <div className="flex items-center justify-between gap-4">
-        <p className="text-lg text-snow">{frame.caption}</p>
+        <p className="text-lg text-snow">{t.captions[index]}</p>
         <button
           onClick={() => setChoice(!playing)}
           className="shrink-0 rounded-full border border-white/30 px-4 py-2 text-sm text-white hover:bg-white/10"
         >
-          {playing ? "Pause" : "Abspielen"}
+          {playing ? t.pause : t.play}
         </button>
       </div>
     </div>

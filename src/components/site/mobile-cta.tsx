@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 
 /** Abschluss-Leiste auf dem Handy: erscheint nach dem ersten Bildschirm. */
-export function MobileCta() {
+export function MobileCta({ label, lang }: { label: string; lang: string }) {
   const [show, setShow] = useState(false);
 
   useEffect(() => {
@@ -21,11 +21,11 @@ export function MobileCta() {
       aria-hidden={!show}
     >
       <Link
-        href="/login?mode=signup"
+        href={`/login?mode=signup&lang=${lang}`}
         tabIndex={show ? 0 : -1}
         className="block rounded-full bg-gold py-3 text-center font-semibold text-night"
       >
-        14 Tage kostenlos testen
+        {label}
       </Link>
     </div>
   );
