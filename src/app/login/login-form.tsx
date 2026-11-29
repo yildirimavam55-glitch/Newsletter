@@ -39,7 +39,14 @@ export function LoginForm() {
 
   async function sendCode() {
     const supabase = createClient();
-    const { error } = await supabase.auth.signInWithOtp({ email, options: { shouldCreateUser: false } });
+    const next = safeNext(params.get("next"));
+    const { error } = await supabase.auth.signInWithOtp({
+      email,
+      options: {
+        shouldCreateUser: false,
+        emailRedirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(next)}`,
+      },
+    });
     if (error) {
       setMessage("Der Code konnte nicht gesendet werden. Bitte versuche es in einer Minute erneut.");
       return false;
@@ -118,12 +125,13 @@ export function LoginForm() {
   if (step === "code") {
     return (
       <form onSubmit={onCode} className="flex flex-col gap-4">
-        <h1 className="text-2xl font-semibold">Bestätigungscode</h1>
+        <h1 className="text-2xl font-semibold">Anmeldung bestätigen</h1>
         <p className="text-sm text-zinc-600 dark:text-zinc-400">
-          Wir haben einen Einmal-Code an <strong>{email}</strong> geschickt. Er ist wenige Minuten gültig.
+          Wir haben dir eine E-Mail an <strong>{email}</strong> geschickt. Klicke auf den Link darin, in diesem Browser,
+          oder gib den Code aus der E-Mail hier ein. Beides ist nur wenige Minuten gültig.
         </p>
         <label className="flex flex-col gap-1 text-sm">
-          Code aus der E-Mail
+          Code aus der E-Mail (falls vorhanden)
           <input
             inputMode="numeric"
             autoComplete="one-time-code"
