@@ -12,7 +12,11 @@ export function LoginForm() {
   );
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [message, setMessage] = useState<string | null>(null);
+  const [message, setMessage] = useState<string | null>(
+    params.get("error") === "link"
+      ? "Der Bestätigungslink ist ungültig oder abgelaufen. Bitte melde dich an oder registriere dich erneut."
+      : null,
+  );
   const [busy, setBusy] = useState(false);
 
   async function onSubmit(e: React.FormEvent) {
@@ -25,7 +29,7 @@ export function LoginForm() {
       const { error } = await supabase.auth.signUp({
         email,
         password,
-        options: { emailRedirectTo: `${window.location.origin}/app` },
+        options: { emailRedirectTo: `${window.location.origin}/auth/callback?next=/app` },
       });
       setMessage(
         error ? error.message : "Fast geschafft: Bitte bestätige deine E-Mail-Adresse.",
@@ -33,7 +37,10 @@ export function LoginForm() {
     } else {
       const { error } = await supabase.auth.signInWithPassword({ email, password });
       if (error) setMessage("Anmeldung fehlgeschlagen. Bitte prüfe E-Mail und Passwort.");
-      else router.replace(params.get("next") ?? "/app");
+      else {
+        const next = params.get("next") ?? "/app";
+        router.replace(next.startsWith("/") && !next.startsWith("//") ? next : "/app");
+      }
     }
     setBusy(false);
   }
