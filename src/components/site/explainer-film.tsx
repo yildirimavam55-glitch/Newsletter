@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 
 /** Kurzfilm aus schnell wechselnden Bildern: Webseite → KI → Plan → Newsletter → sicher versendet.
  *  Kein Video-Download, kein Drittanbieter: alles reines HTML/CSS. Pausierbar, respektiert reduzierte Bewegung. */
@@ -102,13 +102,21 @@ const FRAMES: Frame[] = [
   },
 ];
 
+const MOTION_QUERY = "(prefers-reduced-motion: reduce)";
+function subscribeReducedMotion(cb: () => void) {
+  const mq = window.matchMedia(MOTION_QUERY);
+  mq.addEventListener("change", cb);
+  return () => mq.removeEventListener("change", cb);
+}
+function getReducedMotion() {
+  return window.matchMedia(MOTION_QUERY).matches;
+}
+
 export function ExplainerFilm() {
   const [index, setIndex] = useState(0);
-  const [playing, setPlaying] = useState(true);
-
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) setPlaying(false);
-  }, []);
+  const reducedMotion = useSyncExternalStore(subscribeReducedMotion, getReducedMotion, () => false);
+  const [choice, setChoice] = useState<boolean | null>(null); // null = Systemvorgabe
+  const playing = choice ?? !reducedMotion;
 
   useEffect(() => {
     if (!playing) return;
@@ -152,7 +160,7 @@ export function ExplainerFilm() {
       <div className="flex items-center justify-between gap-4">
         <p className="text-lg text-white">{frame.caption}</p>
         <button
-          onClick={() => setPlaying((p) => !p)}
+          onClick={() => setChoice(!playing)}
           className="shrink-0 rounded-full border border-white/30 px-4 py-2 text-sm text-white hover:bg-white/10"
         >
           {playing ? "Pause" : "Abspielen"}

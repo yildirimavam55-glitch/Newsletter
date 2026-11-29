@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import Link from "next/link";
-import { requireOrg } from "@/lib/org";
+import { requireOrg, trialDaysLeft } from "@/lib/org";
 
 export const metadata = { title: "Übersicht" };
 
@@ -12,8 +12,17 @@ async function Dashboard() {
     .eq("organization_id", org.id)
     .eq("status", "subscribed");
 
+  const days = trialDaysLeft(org);
+
   return (
     <div className="flex flex-col gap-6">
+      {days !== null && (
+        <div className="rounded-xl bg-note-soft p-4 text-sm text-ink">
+          {days > 0
+            ? `Testphase: noch ${days} ${days === 1 ? "Tag" : "Tage"} mit allen Pro-Funktionen.`
+            : "Deine Testphase ist beendet. Dein Konto nutzt jetzt den Gratis-Plan."}
+        </div>
+      )}
       <h1 className="text-2xl font-semibold">Hallo, {org.name}</h1>
       <div className="grid gap-4 sm:grid-cols-3">
         <Link href="/app/contacts" className="rounded-2xl border border-zinc-200 p-6 hover:bg-zinc-50 dark:border-zinc-800 dark:hover:bg-zinc-900">

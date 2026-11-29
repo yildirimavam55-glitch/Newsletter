@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { SITE } from "@/lib/site";
+import { signOut } from "./actions";
 
 const nav = [
   { href: "/app", label: "Übersicht" },
@@ -17,6 +18,9 @@ export default function AppLayout({ children }: LayoutProps<"/app">) {
               {n.label}
             </Link>
           ))}
+          <form action={signOut} className="ml-auto">
+            <button className="text-zinc-500 hover:text-zinc-900 dark:hover:text-white">Abmelden</button>
+          </form>
         </nav>
       </header>
       <main className="mx-auto w-full max-w-5xl flex-1 px-6 py-10">{children}</main>
