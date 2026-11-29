@@ -2,8 +2,7 @@
 -- Jede Tabelle mit Kundendaten trägt organization_id und ist per Row-Level-Security
 -- auf die Mitglieder dieser Organisation beschränkt.
 
-create extension if not exists citext;
-create extension if not exists pgcrypto;
+create extension if not exists citext with schema extensions;
 
 -- ---------------------------------------------------------------------------
 -- Typen
@@ -55,20 +54,6 @@ returns boolean language sql stable security definer set search_path = public as
   );
 $$;
 
--- Organisation anlegen: Ersteller wird automatisch Owner, AVV-Zustimmung wird gespeichert
-create or replace function create_organization(org_name text, accept_dpa boolean)
-returns uuid language plpgsql security definer set search_path = public as $$
-declare new_id uuid;
-begin
-  if auth.uid() is null then raise exception 'not authenticated'; end if;
-  if not accept_dpa then raise exception 'AVV muss akzeptiert werden'; end if;
-  insert into organizations (name, dpa_accepted_at) values (org_name, now()) returning id into new_id;
-  insert into organization_members (organization_id, user_id, role) values (new_id, auth.uid(), 'owner');
-  insert into audit_log (organization_id, actor_id, action, details)
-    values (new_id, auth.uid(), 'organization.created', jsonb_build_object('dpa_accepted', true));
-  return new_id;
-end;
-$$;
 
 -- ---------------------------------------------------------------------------
 -- Listen & Kontakte
@@ -86,7 +71,7 @@ create index on lists (organization_id);
 create table contacts (
   id uuid primary key default gen_random_uuid(),
   organization_id uuid not null references organizations(id) on delete cascade,
-  email citext not null,
+  email extensions.citext not null,
   first_name text,
   last_name text,
   status contact_status not null default 'pending',
@@ -167,6 +152,21 @@ create table audit_log (
 );
 create index on audit_log (organization_id, created_at desc);
 
+-- Organisation anlegen: Ersteller wird automatisch Owner, AVV-Zustimmung wird gespeichert
+create or replace function create_organization(org_name text, accept_dpa boolean)
+returns uuid language plpgsql security definer set search_path = public as $$
+declare new_id uuid;
+begin
+  if auth.uid() is null then raise exception 'not authenticated'; end if;
+  if not accept_dpa then raise exception 'AVV muss akzeptiert werden'; end if;
+  insert into organizations (name, dpa_accepted_at) values (org_name, now()) returning id into new_id;
+  insert into organization_members (organization_id, user_id, role) values (new_id, auth.uid(), 'owner');
+  insert into audit_log (organization_id, actor_id, action, details)
+    values (new_id, auth.uid(), 'organization.created', jsonb_build_object('dpa_accepted', true));
+  return new_id;
+end;
+$$;
+
 -- ---------------------------------------------------------------------------
 -- Row-Level-Security
 -- ---------------------------------------------------------------------------
@@ -211,4 +211,5 @@ create policy events_select on email_events for select using (is_org_member(orga
 create policy audit_select on audit_log for select
   using (has_org_role(organization_id, array['owner','admin']::member_role[]));
 
+revoke execute on function create_organization(text, boolean) from public, anon;
 grant execute on function create_organization(text, boolean) to authenticated;
