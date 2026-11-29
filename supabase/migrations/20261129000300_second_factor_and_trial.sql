@@ -61,11 +61,6 @@ returns boolean language sql stable security definer set search_path = public as
   );
 $$;
 
--- Eigene Mitgliedschaften sehen (für die App-Navigation) ebenfalls nur mit zweitem Faktor
-drop policy if exists members_select on organization_members;
-create policy members_select on organization_members for select
-  using (private.is_org_member(organization_id));
-
 -- Testphase: 14 Tage Pro ab Anlage der Firma
 alter table organizations alter column plan set default 'trial';
 alter table organizations add column trial_ends_at timestamptz not null default (now() + interval '14 days');
