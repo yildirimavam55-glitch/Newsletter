@@ -55,7 +55,7 @@ export default function Datenschutz() {
         <li>Hosting der Anwendung: Vercel Inc., Region Frankfurt (EU) [AVV/DPA und Übermittlungsgrundlage prüfen]</li>
         <li>Datenbank und Login: Supabase Inc., Region Frankfurt (EU) [AVV/DPA prüfen]</li>
         <li>E-Mail-Versand: Amazon Web Services EMEA SARL, Region Frankfurt (EU) [AVV/DPA prüfen]</li>
-        <li>KI-Dienstleister: [Anbieter eintragen]</li>
+        <li>KI-Dienstleister: Mistral AI SAS, Paris (EU) [AVV/DPA abschließen, Training ausschließen]</li>
         <li>Zahlungsabwicklung: Stripe Payments Europe Ltd. [ab Einführung der Bezahlpläne]</li>
       </ul>
       <p>

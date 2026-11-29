@@ -9,8 +9,8 @@ export function SiteHeader() {
           {SITE.name}
         </Link>
         <nav aria-label="Hauptnavigation" className="hidden items-center gap-7 text-sm text-ink-soft md:flex">
-          <Link href="/#so-gehts" className="hover:text-ink">So funktioniert’s</Link>
-          <Link href="/#datenschutz" className="hover:text-ink">Datenschutz</Link>
+          <Link href="/#film" className="hover:text-ink">So funktioniert’s</Link>
+          <Link href="/#datenschutz" className="hover:text-ink">Sicherheit</Link>
           <Link href="/#preise" className="hover:text-ink">Preise</Link>
           <Link href="/#fragen" className="hover:text-ink">Fragen</Link>
         </nav>
@@ -18,9 +18,9 @@ export function SiteHeader() {
           <Link href="/login" className="text-ink-soft hover:text-ink">Anmelden</Link>
           <Link
             href="/login?mode=signup"
-            className="rounded-md bg-cobalt px-4 py-2 font-medium text-white hover:bg-cobalt-dark"
+            className="rounded-md bg-ink px-4 py-2 font-medium text-white hover:bg-cobalt"
           >
-            Kostenlos starten
+            14 Tage testen
           </Link>
         </div>
       </div>
