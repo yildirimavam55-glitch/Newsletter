@@ -13,18 +13,18 @@ export function LegalPage({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex flex-1 flex-col bg-white text-ink">
+    <div className="flex flex-1 flex-col bg-night text-snow">
       <SiteHeader />
       <main className="mx-auto w-full max-w-3xl flex-1 px-6 py-16">
-        <h1 className="font-display text-4xl font-bold tracking-tight">{title}</h1>
-        <p className="mt-2 text-sm text-ink-soft">Stand: {updated}</p>
+        <h1 className="font-serif text-4xl font-medium tracking-tight">{title}</h1>
+        <p className="mt-2 text-sm text-mist">Stand: {updated}</p>
         {draft && (
-          <p role="note" className="mt-6 rounded-md bg-note-soft p-4 text-sm">
+          <p role="note" className="mt-6 rounded-xl border border-gold/30 bg-gold/10 p-4 text-sm text-gold-soft">
             Entwurf: Dieser Text wird vor dem Launch von einer Fachanwältin bzw. einem Fachanwalt für
             IT-Recht geprüft. Platzhalter in eckigen Klammern werden ersetzt.
           </p>
         )}
-        <div className="legal mt-10 flex flex-col gap-4 leading-relaxed text-ink-soft [&_h2]:mt-8 [&_h2]:font-display [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:text-ink [&_h3]:mt-4 [&_h3]:font-semibold [&_h3]:text-ink [&_ul]:list-disc [&_ul]:pl-6 [&_a]:text-cobalt [&_a]:underline">
+        <div className="legal mt-10 flex flex-col gap-4 leading-relaxed text-mist [&_h2]:mt-8 [&_h2]:font-serif [&_h2]:text-2xl [&_h2]:text-snow [&_h3]:mt-4 [&_h3]:font-semibold [&_h3]:text-snow [&_ul]:list-disc [&_ul]:pl-6 [&_a]:text-gold [&_a]:underline">
           {children}
         </div>
       </main>

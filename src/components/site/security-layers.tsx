@@ -19,8 +19,8 @@ export function SecurityLayers() {
           style={{
             marginInline: `${i * 14}px`,
             marginTop: i ? "-8px" : 0,
-            borderColor: i === LAYERS.length - 1 ? "var(--color-note)" : "rgba(255,255,255,0.18)",
-            background: i === LAYERS.length - 1 ? "rgba(255,216,77,0.12)" : `rgba(255,255,255,${0.03 + i * 0.03})`,
+            borderColor: i === LAYERS.length - 1 ? "var(--color-gold)" : "rgba(255,255,255,0.18)",
+            background: i === LAYERS.length - 1 ? "rgba(212,178,106,0.12)" : `rgba(255,255,255,${0.03 + i * 0.03})`,
           }}
         >
           <p className="font-semibold text-white">{l.name}</p>

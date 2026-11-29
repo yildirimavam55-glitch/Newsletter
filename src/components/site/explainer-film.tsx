@@ -24,7 +24,7 @@ const FRAMES: Frame[] = [
           <div className="h-3 w-2/3 rounded bg-ink/80" />
           <div className="h-2 w-full rounded bg-line" />
           <div className="h-2 w-5/6 rounded bg-line" />
-          <div className="film-scan relative h-2 w-3/4 rounded bg-note" />
+          <div className="film-scan relative h-2 w-3/4 rounded bg-gold" />
           <div className="h-2 w-4/6 rounded bg-line" />
           <div className="mt-3 grid grid-cols-3 gap-2">
             <div className="h-12 rounded bg-paper" />
@@ -60,7 +60,7 @@ const FRAMES: Frame[] = [
           return (
             <div
               key={i}
-              className={`aspect-square rounded-sm text-[10px] ${hit ? "film-pop bg-note text-ink" : "bg-white/10 text-white/50"} flex items-start p-1`}
+              className={`aspect-square rounded-sm text-[10px] ${hit ? "film-pop bg-gold text-ink" : "bg-white/10 text-white/50"} flex items-start p-1`}
               style={hit ? { animationDelay: `${i * 15}ms` } : undefined}
             >
               {i + 1}
@@ -90,7 +90,7 @@ const FRAMES: Frame[] = [
       <div className="flex flex-col items-center gap-4 text-white">
         <svg viewBox="0 0 64 72" className="film-pop h-24 w-24" aria-hidden="true">
           <path d="M32 2 6 12v20c0 17 11 31 26 38 15-7 26-21 26-38V12L32 2z" fill="none" stroke="currentColor" strokeWidth="3" />
-          <path d="m20 36 8 8 16-17" fill="none" stroke="var(--color-note)" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="m20 36 8 8 16-17" fill="none" stroke="var(--color-gold)" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
         <div className="flex flex-wrap justify-center gap-2 text-sm">
           <span className="rounded-full bg-white/10 px-3 py-1">Double-Opt-in</span>
@@ -138,7 +138,7 @@ export function ExplainerFilm() {
           >
             <span
               key={`${i}-${index}-${playing}`}
-              className={`block h-full bg-note ${i < index ? "w-full" : i === index && playing ? "film-progress" : i === index ? "w-full" : "w-0"}`}
+              className={`block h-full bg-gold ${i < index ? "w-full" : i === index && playing ? "film-progress" : i === index ? "w-full" : "w-0"}`}
               style={{ animationDuration: `${DURATION}ms` }}
             />
           </button>
@@ -146,7 +146,7 @@ export function ExplainerFilm() {
       </div>
 
       <div
-        className="relative flex aspect-[16/10] items-center justify-center overflow-hidden rounded-2xl bg-[radial-gradient(circle_at_30%_20%,#22355e,#0e1a33_70%)] p-6"
+        className="relative flex aspect-[16/10] items-center justify-center overflow-hidden rounded-2xl bg-[radial-gradient(circle_at_30%_20%,#1c2a4d,#0b1224_70%)] border border-white/[0.06] p-6"
         aria-live="polite"
       >
         <div key={index} className="film-frame flex w-full justify-center">
@@ -158,7 +158,7 @@ export function ExplainerFilm() {
       </div>
 
       <div className="flex items-center justify-between gap-4">
-        <p className="text-lg text-white">{frame.caption}</p>
+        <p className="text-lg text-snow">{frame.caption}</p>
         <button
           onClick={() => setChoice(!playing)}
           className="shrink-0 rounded-full border border-white/30 px-4 py-2 text-sm text-white hover:bg-white/10"

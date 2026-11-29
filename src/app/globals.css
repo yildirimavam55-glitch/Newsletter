@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "@fontsource-variable/bricolage-grotesque";
+@import "@fontsource-variable/fraunces";
 
 /* Marken-Tokens: Kalenderblatt + Klebezettel
    ink     = Tinte, Text und dunkle Flächen
@@ -23,6 +24,15 @@
   --color-note: #ffd84d;
   --color-note-soft: #fff4c2;
   --color-line: #d5dbe5;
+  /* Premium-Nachtpalette */
+  --color-night: #0b1224;
+  --color-night-2: #111a31;
+  --color-night-3: #18233f;
+  --color-mist: #9aa6bf;
+  --color-snow: #eef1f7;
+  --color-gold: #d4b26a;
+  --color-gold-soft: #e9d5a3;
+  --font-serif: "Fraunces Variable", Georgia, serif;
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
   --font-display: "Bricolage Grotesque Variable", var(--font-geist-sans), system-ui, sans-serif;
@@ -106,4 +116,17 @@ body {
     linear-gradient(90deg, var(--color-line) 1px, transparent 1px);
   background-size: 48px 48px;
   mask-image: radial-gradient(ellipse at 70% 40%, black 10%, transparent 70%);
+}
+
+/* Goldene Lichtkante für Produkt-Screens */
+.gold-edge {
+  box-shadow:
+    0 0 0 1px rgba(212, 178, 106, 0.35),
+    0 40px 80px -30px rgba(212, 178, 106, 0.25),
+    0 30px 60px -20px rgba(0, 0, 0, 0.6);
+}
+.night-glow {
+  background-image:
+    radial-gradient(60% 50% at 75% 20%, rgba(212, 178, 106, 0.10), transparent 70%),
+    radial-gradient(50% 60% at 10% 90%, rgba(39, 71, 214, 0.18), transparent 70%);
 }

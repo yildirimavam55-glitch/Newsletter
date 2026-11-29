@@ -7,7 +7,7 @@ import { createClient } from "@/lib/supabase/client";
 type Step = "credentials" | "code" | "signup-sent";
 
 const input =
-  "rounded-lg border border-zinc-300 px-3 py-2.5 text-base dark:border-zinc-700 dark:bg-zinc-900";
+  "rounded-xl border border-white/15 bg-white/[0.06] px-4 py-3 text-base text-snow focus:border-gold";
 
 function safeNext(next: string | null) {
   return next && next.startsWith("/") && !next.startsWith("//") ? next : "/app";
@@ -24,7 +24,7 @@ export function LoginForm() {
   const params = useSearchParams();
   const [mode, setMode] = useState<"login" | "signup">(params.get("mode") === "signup" ? "signup" : "login");
   const [step, setStep] = useState<Step>("credentials");
-  const [email, setEmail] = useState("");
+  const [email, setEmail] = useState(params.get("email") ?? "");
   const [password, setPassword] = useState("");
   const [code, setCode] = useState("");
   const [message, setMessage] = useState<string | null>(NOTICES[params.get("notice") ?? params.get("error") ?? ""] ?? null);
@@ -113,8 +113,8 @@ export function LoginForm() {
   if (step === "signup-sent") {
     return (
       <div className="flex flex-col gap-3">
-        <h1 className="text-2xl font-semibold">Fast geschafft</h1>
-        <p className="text-sm text-zinc-600 dark:text-zinc-400">
+        <h1 className="font-serif text-3xl font-medium">Fast geschafft</h1>
+        <p className="text-sm text-mist">
           Wir haben dir eine E-Mail an <strong>{email}</strong> geschickt. Bestätige darin deine Adresse und melde dich danach an.
           Deine 14-tägige Testphase startet, sobald du deine Firma anlegst.
         </p>
@@ -125,8 +125,8 @@ export function LoginForm() {
   if (step === "code") {
     return (
       <form onSubmit={onCode} className="flex flex-col gap-4">
-        <h1 className="text-2xl font-semibold">Anmeldung bestätigen</h1>
-        <p className="text-sm text-zinc-600 dark:text-zinc-400">
+        <h1 className="font-serif text-3xl font-medium">Anmeldung bestätigen</h1>
+        <p className="text-sm text-mist">
           Wir haben dir eine E-Mail an <strong>{email}</strong> geschickt. Klicke auf den Link darin, in diesem Browser,
           oder gib den Code aus der E-Mail hier ein. Beides ist nur wenige Minuten gültig.
         </p>
@@ -142,7 +142,7 @@ export function LoginForm() {
             className={`${input} tracking-[0.3em]`}
           />
         </label>
-        <button type="submit" disabled={busy} className="rounded-full bg-zinc-900 px-5 py-2.5 text-sm font-medium text-white disabled:opacity-50 dark:bg-white dark:text-zinc-900">
+        <button type="submit" disabled={busy} className="rounded-full bg-gold px-5 py-3 text-sm font-semibold text-night hover:bg-gold-soft disabled:opacity-50">
           {busy ? "Prüfe…" : "Anmelden"}
         </button>
         <button
@@ -153,16 +153,16 @@ export function LoginForm() {
         >
           {cooldown > 0 ? `Neuen Code in ${cooldown} s anfordern` : "Neuen Code senden"}
         </button>
-        {message && <p className="text-sm text-red-600">{message}</p>}
+        {message && <p className="text-sm text-red-300">{message}</p>}
       </form>
     );
   }
 
   return (
     <form onSubmit={onCredentials} className="flex flex-col gap-4">
-      <h1 className="text-2xl font-semibold">{mode === "signup" ? "14 Tage kostenlos testen" : "Anmelden"}</h1>
+      <h1 className="font-serif text-3xl font-medium">{mode === "signup" ? "14 Tage kostenlos testen" : "Anmelden"}</h1>
       {mode === "signup" && (
-        <p className="text-sm text-zinc-600 dark:text-zinc-400">Alle Pro-Funktionen, keine Kreditkarte nötig.</p>
+        <p className="text-sm text-mist">Alle Pro-Funktionen, keine Kreditkarte nötig.</p>
       )}
       <label className="flex flex-col gap-1 text-sm">
         E-Mail
@@ -179,15 +179,15 @@ export function LoginForm() {
           onChange={(e) => setPassword(e.target.value)}
           className={input}
         />
-        {mode === "signup" && <span className="text-xs text-zinc-500">Mindestens 12 Zeichen.</span>}
+        {mode === "signup" && <span className="text-xs text-mist">Mindestens 12 Zeichen.</span>}
       </label>
-      <button type="submit" disabled={busy} className="rounded-full bg-zinc-900 px-5 py-2.5 text-sm font-medium text-white disabled:opacity-50 dark:bg-white dark:text-zinc-900">
+      <button type="submit" disabled={busy} className="rounded-full bg-gold px-5 py-3 text-sm font-semibold text-night hover:bg-gold-soft disabled:opacity-50">
         {busy ? "Bitte warten…" : mode === "signup" ? "Konto erstellen" : "Weiter"}
       </button>
       {mode === "login" && (
-        <p className="text-xs text-zinc-500">Zum Schutz deines Kontos schicken wir dir danach einen Code per E-Mail.</p>
+        <p className="text-xs text-mist">Zum Schutz deines Kontos schicken wir dir danach einen Code per E-Mail.</p>
       )}
-      {message && <p className="text-sm text-zinc-700 dark:text-zinc-300">{message}</p>}
+      {message && <p className="text-sm text-snow">{message}</p>}
       <button
         type="button"
         onClick={() => {
