@@ -6,7 +6,7 @@ export const tr: Dict = {
     description:
       "Yapay zekâ web sitenizi ve sosyal medya hesaplarınızı okur, her ay size hazır bültenler sunar. Sürükle-bırak editör, çift onay, Frankfurt’taki sunucular.",
   },
-  nav: { how: "Nasıl çalışır", demo: "Canlı demo", examples: "Örnekler", security: "Güvenlik", pricing: "Fiyatlar", login: "Giriş yap", cta: "14 gün ücretsiz dene", language: "Dil" },
+  nav: { how: "Nasıl çalışır", agents: "YZ ajanları", demo: "Canlı demo", examples: "Örnekler", security: "Güvenlik", pricing: "Fiyatlar", login: "Giriş yap", cta: "14 gün ücretsiz dene", language: "Dil" },
   hero: {
     title: "Kendini yazan bültenler.",
     text: "Yapay zekâ editörümüz web sitenizi ve sosyal medya hesaplarınızı okur, her ay size hazır bültenler sunar. Size sadece onaylamak kalır. Frankfurt’ta güvenle barındırılır.",
@@ -177,6 +177,39 @@ export const tr: Dict = {
     dpa: "Veri işleme sözleşmesi",
   },
   mobileCta: "14 gün ücretsiz dene",
+  live: {
+    typing: "Web sitesi",
+    scanning: "Analiz ediliyor",
+    found: "Bulundu",
+    plan: "Aylık plan",
+    draft: "Taslak hazır",
+    approve: "Onayla",
+    caption: "Örnek verilerle canlı akış",
+  },
+  marquee: ["Kafeler", "Zanaatkârlar", "Online mağazalar", "Spor salonları", "Muayenehaneler", "Restoranlar", "Dernekler", "Ajanslar", "Oteller", "Kuaförler", "Hukuk büroları", "Fırınlar"],
+  story: {
+    title: "İlk tıklamadan hazır bültene",
+    steps: [
+      { t: "Web sitenizi girin", d: "Bir adres yeterli. İsterseniz Instagram ve Facebook’u resmi girişle bağlayın." },
+      { t: "Yapay zekâ markanızı öğrenir", d: "Teklif, üslup, renkler ve logo marka profilinize girer. Bir kez düzeltirsiniz." },
+      { t: "Her ay hazır bir plan", d: "Tarih ve kaynakla konular: yeni teklifler, bayramlar, beğenilen paylaşımlar." },
+      { t: "Onaylayın ve gönderin", d: "Her öneri editörde hazır bir taslaktır. İnceleyin, düzenleyin, onaylayın." },
+    ],
+  },
+  agents: {
+    title: "Siz işinizi yönetirken yapay zekâ ekibiniz çalışır",
+    text: "Beş uzman ajan rutini devralır. Müşterilerinize ulaşan her adım sizin onayınızı gerektirir.",
+    prev: "Geri",
+    next: "İleri",
+    items: [
+      { name: "YZ editörü", role: "İçerik", text: "Web sitenizi ve paylaşımlarınızı analiz eder, marka profili ve aylık plan oluşturur, hazır taslaklar yazar.", tasks: ["Marka profili", "Aylık plan", "Taslaklar"] },
+      { name: "Kaynak bekçisi", role: "Takip", text: "Web sitenizi ve kanallarınızı her gün yeniliklere karşı kontrol eder, uygun bültenler önerir.", tasks: ["Yeni teklifler", "Değişen saatler", "Popüler paylaşımlar"] },
+      { name: "Gönderim denetçisi", role: "Kalite", text: "Her gönderimden önce künye, abonelikten çıkma bağlantısı, spam kelimeleri ve bozuk linkleri kontrol eder.", tasks: ["KVKK/GDPR kontrolü", "Link kontrolü", "Spam kontrolü"] },
+      { name: "Liste bakıcısı", role: "Kişiler", text: "Pasif ve geçersiz adresleri bulur, temizlik ya da yeniden kazanım kampanyası önerir.", tasks: ["Pasifleri bul", "Geri dönenleri engelle", "Yeniden kazanım"] },
+      { name: "Analiz ajanı", role: "Sonuçlar", text: "Neyin işe yaradığını ve bir dahakine neyi değiştirmeniz gerektiğini sade bir dille açıklar.", tasks: ["Açılmalar", "Tıklamalar", "Öneriler"] },
+    ],
+    status: "Çalışıyor",
+  },
   examples: [
     {
       id: "cafe",

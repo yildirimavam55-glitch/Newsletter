@@ -19,7 +19,7 @@ export const de = {
     description:
       "Die KI liest deine Webseite und Social-Media-Kanäle und legt dir jeden Monat fertige Newsletter vor. Baukasten, Double-Opt-in, Server in Frankfurt.",
   },
-  nav: { how: "So funktioniert’s", demo: "Live-Demo", examples: "Beispiele", security: "Sicherheit", pricing: "Preise", login: "Anmelden", cta: "14 Tage testen", language: "Sprache" },
+  nav: { how: "So funktioniert’s", agents: "KI-Agenten", demo: "Live-Demo", examples: "Beispiele", security: "Sicherheit", pricing: "Preise", login: "Anmelden", cta: "14 Tage testen", language: "Sprache" },
   hero: {
     title: "Newsletter, die sich selbst schreiben.",
     text: "Unser KI-Redakteur liest deine Webseite und deine Social-Media-Kanäle und legt dir jeden Monat fertige Newsletter vor. Du gibst nur noch frei. Sicher gehostet in Frankfurt.",
@@ -190,6 +190,39 @@ export const de = {
     dpa: "Auftragsverarbeitung (AVV)",
   },
   mobileCta: "14 Tage kostenlos testen",
+  live: {
+    typing: "Webseite",
+    scanning: "Analysiere",
+    found: "Erkannt",
+    plan: "Monatsplan",
+    draft: "Entwurf fertig",
+    approve: "Freigeben",
+    caption: "Live-Ablauf mit Beispieldaten",
+  },
+  marquee: ["Cafés", "Handwerksbetriebe", "Online-Shops", "Fitnessstudios", "Arztpraxen", "Restaurants", "Vereine", "Agenturen", "Hotels", "Friseure", "Kanzleien", "Bäckereien"],
+  story: {
+    title: "Vom ersten Klick zum fertigen Newsletter",
+    steps: [
+      { t: "Webseite angeben", d: "Eine Adresse reicht. Auf Wunsch verbindest du Instagram und Facebook über den offiziellen Login." },
+      { t: "Die KI lernt deine Marke", d: "Angebot, Tonfall, Farben und Logo landen in deinem Markenprofil. Du korrigierst es einmal." },
+      { t: "Jeden Monat ein fertiger Plan", d: "Themen mit Termin und Quelle: neue Angebote, Feiertage, Posts, die gut ankamen." },
+      { t: "Freigeben und senden", d: "Jeder Vorschlag ist ein fertiger Entwurf im Baukasten. Prüfen, anpassen, freigeben." },
+    ],
+  },
+  agents: {
+    title: "Dein KI-Team arbeitet, während du dein Geschäft führst",
+    text: "Fünf spezialisierte Agenten übernehmen die Routine. Jeder Schritt mit Außenwirkung braucht deine Freigabe.",
+    prev: "Zurück",
+    next: "Weiter",
+    items: [
+      { name: "KI-Redakteur", role: "Inhalte", text: "Analysiert Webseite und Posts, erstellt Markenprofil und Monatsplan und schreibt fertige Entwürfe.", tasks: ["Markenprofil", "Monatsplan", "Entwürfe"] },
+      { name: "Quellen-Wächter", role: "Beobachtung", text: "Prüft täglich deine Webseite und Kanäle auf Neues und schlägt daraus passende Newsletter vor.", tasks: ["Neue Angebote", "Geänderte Zeiten", "Erfolgreiche Posts"] },
+      { name: "Versand-Prüfer", role: "Qualität", text: "Kontrolliert vor jedem Versand Impressum, Abmeldelink, Spam-Wörter und kaputte Links.", tasks: ["DSGVO-Check", "Link-Check", "Spam-Check"] },
+      { name: "Listen-Pfleger", role: "Kontakte", text: "Findet inaktive und ungültige Adressen und schlägt Bereinigung oder eine Reaktivierung vor.", tasks: ["Inaktive finden", "Bounces sperren", "Reaktivierung"] },
+      { name: "Auswertungs-Agent", role: "Ergebnisse", text: "Erklärt in einfacher Sprache, was funktioniert hat und was du beim nächsten Mal ändern solltest.", tasks: ["Öffnungen", "Klicks", "Empfehlungen"] },
+    ],
+    status: "Arbeitet",
+  },
   examples: [
     {
       id: "cafe",

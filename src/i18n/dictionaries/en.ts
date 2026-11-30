@@ -6,7 +6,7 @@ export const en: Dict = {
     description:
       "The AI reads your website and social media channels and hands you finished newsletters every month. Drag-and-drop builder, double opt-in, servers in Frankfurt.",
   },
-  nav: { how: "How it works", demo: "Live demo", examples: "Examples", security: "Security", pricing: "Pricing", login: "Log in", cta: "Try 14 days free", language: "Language" },
+  nav: { how: "How it works", agents: "AI agents", demo: "Live demo", examples: "Examples", security: "Security", pricing: "Pricing", login: "Log in", cta: "Try 14 days free", language: "Language" },
   hero: {
     title: "Newsletters that write themselves.",
     text: "Our AI editor reads your website and social media channels and hands you finished newsletters every month. All you do is approve. Securely hosted in Frankfurt, Germany.",
@@ -177,6 +177,39 @@ export const en: Dict = {
     dpa: "Data processing (DPA)",
   },
   mobileCta: "Start your 14-day free trial",
+  live: {
+    typing: "Website",
+    scanning: "Analysing",
+    found: "Detected",
+    plan: "Monthly plan",
+    draft: "Draft ready",
+    approve: "Approve",
+    caption: "Live run with sample data",
+  },
+  marquee: ["Cafés", "Trades", "Online shops", "Gyms", "Medical practices", "Restaurants", "Clubs", "Agencies", "Hotels", "Hair salons", "Law firms", "Bakeries"],
+  story: {
+    title: "From first click to finished newsletter",
+    steps: [
+      { t: "Enter your website", d: "One address is enough. If you like, connect Instagram and Facebook via their official login." },
+      { t: "The AI learns your brand", d: "Offer, tone, colours and logo go into your brand profile. You correct it once." },
+      { t: "A finished plan every month", d: "Topics with date and source: new offers, holidays, posts that did well." },
+      { t: "Approve and send", d: "Every suggestion is a finished draft in the builder. Review, adjust, approve." },
+    ],
+  },
+  agents: {
+    title: "Your AI team works while you run your business",
+    text: "Five specialised agents take over the routine. Every step that reaches your customers needs your approval.",
+    prev: "Previous",
+    next: "Next",
+    items: [
+      { name: "AI editor", role: "Content", text: "Analyses your website and posts, builds your brand profile and monthly plan, and writes finished drafts.", tasks: ["Brand profile", "Monthly plan", "Drafts"] },
+      { name: "Source watcher", role: "Monitoring", text: "Checks your website and channels daily for anything new and suggests matching newsletters.", tasks: ["New offers", "Changed hours", "Popular posts"] },
+      { name: "Send checker", role: "Quality", text: "Before every send it checks imprint, unsubscribe link, spam words and broken links.", tasks: ["GDPR check", "Link check", "Spam check"] },
+      { name: "List keeper", role: "Contacts", text: "Finds inactive and invalid addresses and suggests a clean-up or a re-engagement campaign.", tasks: ["Find inactive", "Block bounces", "Re-engagement"] },
+      { name: "Insights agent", role: "Results", text: "Explains in plain language what worked and what to change next time.", tasks: ["Opens", "Clicks", "Recommendations"] },
+    ],
+    status: "Working",
+  },
   examples: [
     {
       id: "cafe",

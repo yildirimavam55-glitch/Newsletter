@@ -5,7 +5,7 @@ import type { Block, BlockType, Dict, Example } from "@/i18n";
 import { NewsletterPreview } from "./newsletter-preview";
 
 const SWATCHES = ["#2f5d50", "#1f4fa3", "#8a4b2a", "#b3261e", "#5b3fa0", "#0f766e"];
-const STEP_MS = 650;
+const STEP_MS = 230;
 
 let counter = 0;
 const newId = () => `n${++counter}`;
@@ -44,7 +44,7 @@ export function DemoStudio({ sim, builder, examples }: { sim: Dict["sim"]; build
   useEffect(() => {
     if (phase !== "running") return;
     if (step >= sim.steps.length) {
-      const t = setTimeout(() => setPhase("done"), 300);
+      const t = setTimeout(() => setPhase("done"), 120);
       return () => clearTimeout(t);
     }
     const t = setTimeout(() => setStep((s) => s + 1), STEP_MS);
@@ -66,6 +66,20 @@ export function DemoStudio({ sim, builder, examples }: { sim: Dict["sim"]; build
       [copy[i], copy[j]] = [copy[j], copy[i]];
       return copy;
     });
+  }
+  const [dragId, setDragId] = useState<string | null>(null);
+  function dropOn(targetId: string) {
+    if (!dragId || dragId === targetId) return;
+    setBlocks((bs) => {
+      const from = bs.findIndex((b) => b.id === dragId);
+      const to = bs.findIndex((b) => b.id === targetId);
+      if (from < 0 || to < 0) return bs;
+      const copy = [...bs];
+      const [moved] = copy.splice(from, 1);
+      copy.splice(to, 0, moved);
+      return copy;
+    });
+    setDragId(null);
   }
   function remove(id: string) {
     setBlocks((bs) => bs.filter((b) => b.id !== id));
@@ -154,6 +168,17 @@ export function DemoStudio({ sim, builder, examples }: { sim: Dict["sim"]; build
                   {i === step && <span className="film-scan ml-1 size-1.5 rounded-full bg-gold" aria-hidden="true" />}
                 </li>
               ))}
+              <li className="mt-4 flex flex-wrap gap-2" aria-hidden="true">
+                {example.tags.slice(0, Math.max(0, step - 1)).map((tag) => (
+                  <span key={tag} className="film-pop rounded-full bg-white/[0.07] px-3 py-1 text-xs text-snow">{tag}</span>
+                ))}
+                {step >= 3 && (
+                  <span className="film-pop flex items-center gap-1.5 rounded-full bg-white/[0.07] px-3 py-1 text-xs text-snow">
+                    <span className="size-2.5 rounded-full" style={{ background: example.color }} />
+                    {example.color}
+                  </span>
+                )}
+              </li>
             </ol>
           )}
 
@@ -228,11 +253,20 @@ export function DemoStudio({ sim, builder, examples }: { sim: Dict["sim"]; build
               <p className="mb-2 text-mist">{builder.blocks}</p>
               <ul className="flex flex-col gap-1">
                 {blocks.map((b) => (
-                  <li key={b.id}>
+                  <li
+                    key={b.id}
+                    draggable
+                    onDragStart={() => setDragId(b.id)}
+                    onDragOver={(e) => e.preventDefault()}
+                    onDrop={() => dropOn(b.id)}
+                    onDragEnd={() => setDragId(null)}
+                    className={`flex items-center gap-1 rounded-lg ${dragId === b.id ? "opacity-40" : ""}`}
+                  >
+                    <span className="cursor-grab select-none px-1 text-mist" aria-hidden="true">⋮⋮</span>
                     <button
                       onClick={() => setSelected(b.id)}
                       aria-pressed={selected === b.id}
-                      className={`w-full truncate rounded-lg px-3 py-2 text-left ${selected === b.id ? "bg-gold/15 text-gold" : "text-snow hover:bg-white/[0.05]"}`}
+                      className={`min-w-0 flex-1 truncate rounded-lg px-2 py-2 text-left ${selected === b.id ? "bg-gold/15 text-gold" : "text-snow hover:bg-white/[0.05]"}`}
                     >
                       <span className="text-mist">{builder.types[b.type]}:</span> {b.text}
                     </button>

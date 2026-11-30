@@ -14,9 +14,9 @@ export function SiteHeader({ lang = "de" }: { lang?: Locale }) {
         </Link>
         <nav aria-label="Navigation" className="hidden items-center gap-7 text-sm text-mist lg:flex">
           <Link href={`${home}#film`} className="hover:text-snow">{t.how}</Link>
+          <Link href={`${home}#agenten`} className="hover:text-snow">{t.agents}</Link>
           <Link href={`${home}#demo`} className="hover:text-snow">{t.demo}</Link>
           <Link href={`${home}#beispiele`} className="hover:text-snow">{t.examples}</Link>
-          <Link href={`${home}#sicherheit`} className="hover:text-snow">{t.security}</Link>
           <Link href={`${home}#preise`} className="hover:text-snow">{t.pricing}</Link>
         </nav>
         <div className="flex items-center gap-3 text-sm">
