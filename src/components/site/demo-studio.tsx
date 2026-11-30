@@ -85,7 +85,7 @@ export function DemoStudio({ sim, builder, examples }: { sim: Dict["sim"]; build
   return (
     <div className="flex flex-col gap-24">
       {/* Simulation der Analyse */}
-      <div id="demo" className="scroll-mt-24 grid gap-10 md:grid-cols-[0.85fr_1.15fr]">
+      <div id="demo" className="scroll-mt-24 grid grid-cols-[minmax(0,1fr)] gap-10 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
         <div>
           <h2 className="font-serif text-3xl font-medium leading-tight sm:text-[2.6rem]">{sim.title}</h2>
           <p className="mt-4 text-lg leading-relaxed text-mist">{sim.text}</p>
@@ -217,8 +217,8 @@ export function DemoStudio({ sim, builder, examples }: { sim: Dict["sim"]; build
           <p className="mt-4 text-lg leading-relaxed text-mist">{builder.text}</p>
         </div>
 
-        <div className="mt-10 grid gap-6 lg:grid-cols-[18rem_1fr]">
-          <aside className="flex flex-col gap-5 rounded-2xl border border-white/[0.08] bg-night-2 p-5 text-sm">
+        <div className="mt-10 grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[18rem_minmax(0,1fr)]">
+          <aside className="flex min-w-0 flex-col gap-5 rounded-2xl border border-white/[0.08] bg-night-2 p-5 text-sm">
             <label className="flex flex-col gap-1.5 text-mist">
               {builder.subject}
               <input value={subject} onChange={(e) => setSubject(e.target.value)} className="rounded-lg border border-white/15 bg-white/[0.06] px-3 py-2 text-base text-snow focus:border-gold" />
@@ -288,8 +288,8 @@ export function DemoStudio({ sim, builder, examples }: { sim: Dict["sim"]; build
             </div>
           </aside>
 
-          <div className="rounded-2xl border border-white/[0.08] bg-[radial-gradient(circle_at_50%_0%,#1c2a4d,#0b1224_75%)] p-4 sm:p-8">
-            <div className="mb-5 flex items-center justify-between gap-3">
+          <div className="min-w-0 rounded-2xl border border-white/[0.08] bg-[radial-gradient(circle_at_50%_0%,#1c2a4d,#0b1224_75%)] p-4 sm:p-8">
+            <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
               <div className="inline-flex rounded-full border border-white/15 p-1 text-xs" role="group">
                 {[
                   [false, builder.desktop],
