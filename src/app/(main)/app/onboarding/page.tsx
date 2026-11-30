@@ -23,7 +23,7 @@ export default function OnboardingPage() {
       <div>
         <h1 className="text-2xl font-semibold">Willkommen!</h1>
         <p className="text-sm text-zinc-600 dark:text-zinc-400">
-          Lege deine Firma an. Ab dann läuft deine 14-tägige Testphase mit allen Pro-Funktionen.
+          Lege deine Firma an. Ab dann läuft deine 14-tägige Testphase mit allen Professional-Funktionen.
         </p>
       </div>
       <Suspense fallback={<p className="text-sm text-zinc-500">Lade…</p>}>

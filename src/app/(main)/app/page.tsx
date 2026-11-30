@@ -19,8 +19,8 @@ async function Dashboard() {
       {days !== null && (
         <div className="rounded-xl bg-note-soft p-4 text-sm text-ink">
           {days > 0
-            ? `Testphase: noch ${days} ${days === 1 ? "Tag" : "Tage"} mit allen Pro-Funktionen.`
-            : "Deine Testphase ist beendet. Dein Konto nutzt jetzt den Gratis-Plan."}
+            ? `Testphase: noch ${days} ${days === 1 ? "Tag" : "Tage"} mit allen Professional-Funktionen.`
+            : "Deine Testphase ist beendet. Dein Konto nutzt jetzt den Baukasten-Plan ohne KI."}
         </div>
       )}
       <h1 className="text-2xl font-semibold">Hallo, {org.name}</h1>

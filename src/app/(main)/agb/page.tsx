@@ -10,7 +10,7 @@ export default function Agb() {
         Vertragsschluss, Leistungsumfang, faire Nutzung, Zahlungsbedingungen, Kündigung und Haftung.
       </p>
       <p>
-        Bis dahin gilt: Die Nutzung des Gratis-Plans ist kostenlos und jederzeit kündbar. Der Versand von
+        Bis dahin gilt: Die Nutzung des Baukasten-Plans ist kostenlos und jederzeit kündbar. Der Versand von
         Werbung ohne Einwilligung der Empfänger, gekaufte Adresslisten und rechtswidrige Inhalte sind
         verboten.
       </p>
